@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<title>RealityCheck.in — Where Do You Actually Stand?</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+html{overflow-x:hidden;background:#09090b;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;max-width:100%;background:#09090b;color:#fafafa;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom,0)}
+*{min-width:0}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card{background:#18181b;border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:16px}
+.pill{border:1px solid #27272a;background:#09090b;border-radius:9999px;transition:.15s}
+.pill.on{background:#f97316;border-color:#f97316;color:#09090b;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9999px;background:linear-gradient(to right,#f97316 var(--p,0%),#27272a var(--p,0%));outline:none;margin:14px 0 6px;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fafafa;border:4px solid #f97316;box-shadow:0 2px 10px #000a}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fafafa;border:4px solid #f97316}
+input[type=range]:focus-visible,button:focus-visible{outline:2px solid #10b981;outline-offset:3px}
+.dot{aspect-ratio:1;border-radius:50%;transition:background-color .4s}
+.d0{background:#f97316}.d1{background:#facc15}.d2{background:#a78bfa}.d3{background:#10b981}
+.qb{width:36px;height:36px;border-radius:12px;background:#27272a;font-size:18px;font-weight:700;line-height:1}
+.qb:disabled{opacity:.3}
+.buy{background:#10b981;color:#09090b;font-weight:700;border-radius:12px;height:36px}
+.buy:disabled{opacity:.3}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="chal" class="hidden" style="background:#18181b;border-bottom:1px solid rgba(249,115,22,.4);padding-top:env(safe-area-inset-top,0)">
+  <div class="max-w-md mx-auto px-4 py-2.5 flex items-start gap-3">
+    <span class="text-[22px] leading-none mt-0.5">🏆</span>
+    <div class="flex-1"><p id="chT" class="text-[13px] font-semibold leading-snug"></p><p id="chS" class="text-[12px] text-[#10b981] mt-1 leading-snug"></p></div>
+    <button id="chX" class="shrink-0 w-9 h-9 rounded-full bg-zinc-800 text-zinc-300 text-[15px]" aria-label="Dismiss challenge">✕</button>
+  </div>
+</div>
+<div class="sticky top-0 z-20 border-b border-white/5" style="background:rgba(9,9,11,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:env(safe-area-inset-top,0)">
+  <div class="max-w-md mx-auto px-4 pt-3 pb-3">
+    <div class="flex items-center justify-between mb-3">
+      <div class="text-[17px] font-extrabold tracking-tight">RealityCheck<span class="text-[#f97316]">.in</span></div>
+      <div class="text-[12px] text-zinc-400">Where do you actually stand?</div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button id="t1" class="pill on py-2.5 text-[14px]">India reality check</button>
+      <button id="t2" class="pill py-2.5 text-[14px] text-zinc-300">Spend ₹9 lakh crore</button>
+    </div>
+    <div id="bal" class="hidden mt-3">
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="text-[12px] text-zinc-400">You have</span>
+        <span id="balN" class="num font-extrabold text-[#10b981]" style="font-size:clamp(19px,6.2vw,28px)">₹9,00,00,00,00,000</span>
+      </div>
+      <div class="h-1.5 rounded-full bg-zinc-800 mt-2 overflow-hidden"><div id="balBar" class="h-full rounded-full bg-[#f97316]" style="width:0;transition:width .5s"></div></div>
+    </div>
+  </div>
+</div>
+
+<main class="max-w-md mx-auto px-4 pt-4 pb-16">
+<!-- TAB 1 -->
+<section id="p1" class="space-y-3">
+  <div class="card">
+    <div class="flex items-baseline justify-between"><span class="text-[13px] text-zinc-400">Monthly in-hand income</span><span id="incL" class="num text-[20px] font-extrabold text-[#f97316]"></span></div>
+    <input id="inc" type="range" min="0" max="1000" value="300" aria-label="Monthly in-hand income">
+    <div class="flex justify-between text-[11px] text-zinc-500"><span>₹15,000</span><span>₹10,00,000+</span></div>
+
+    <div class="text-[13px] text-zinc-400 mt-5 mb-2">City tier</div>
+    <div id="tier" class="grid grid-cols-3 gap-2">
+      <button data-v="0" class="pill on py-2 px-1 text-[12px] leading-tight">Tier-1 Metro<br><span class="text-[10px] opacity-70">Delhi/Mumbai/BLR</span></button>
+      <button data-v="1" class="pill py-2 px-1 text-[12px] leading-tight">Tier-2 City<br><span class="text-[10px] opacity-70">Pune, Jaipur…</span></button>
+      <button data-v="2" class="pill py-2 px-1 text-[12px] leading-tight">Tier-3 / Town<br><span class="text-[10px] opacity-70">Smaller towns</span></button>
+    </div>
+
+    <div class="flex items-baseline justify-between mt-5"><span class="text-[13px] text-zinc-400">Daily commute</span><span id="cL" class="num font-bold"></span></div>
+    <input id="c" type="range" min="0" max="5" step="0.5" value="1.5" aria-label="Daily commute hours">
+    <div class="flex items-baseline justify-between mt-3"><span class="text-[13px] text-zinc-400">Daily phone screen time</span><span id="sL" class="num font-bold"></span></div>
+    <input id="s" type="range" min="1" max="12" step="0.5" value="5" aria-label="Daily screen time hours">
+    <div class="flex items-baseline justify-between mt-3"><span class="text-[13px] text-zinc-400">Current age</span><span id="aL" class="num font-bold"></span></div>
+    <input id="a" type="range" min="18" max="60" step="1" value="27" aria-label="Current age">
+  </div>
+
+  <div class="card">
+    <div class="text-[13px] text-zinc-400">Your place in India</div>
+    <div id="top" class="num font-extrabold text-[#f97316] mt-1" style="font-size:clamp(34px,11vw,48px);line-height:1.05">Top 0%</div>
+    <div id="topSub" class="text-[14px] text-zinc-300 mt-1"></div>
+  </div>
+
+  <div class="card">
+    <div class="text-[13px] text-zinc-400">True effective hourly rate</div>
+    <div class="flex items-baseline gap-3 mt-1 flex-wrap"><span id="hr" class="num font-extrabold text-[#10b981]" style="font-size:clamp(30px,10vw,42px)"></span><span class="text-[13px] text-zinc-400">per hour of life spent on work</span></div>
+    <div class="text-[13px] text-zinc-400 mt-1">Paper rate <span id="hp" class="num text-zinc-200"></span>/hr. Your commute takes <span id="hd" class="num text-[#f97316] font-semibold"></span> of it.</div>
+  </div>
+
+  <div class="card">
+    <div class="text-[13px] text-zinc-400">Waking life from now till 60</div>
+    <div class="grid grid-cols-2 gap-3 mt-2">
+      <div><div id="yc" class="num text-[30px] font-extrabold text-[#facc15]">0</div><div class="text-[12px] text-zinc-400">years in traffic</div></div>
+      <div><div id="ys" class="num text-[30px] font-extrabold text-[#a78bfa]">0</div><div class="text-[12px] text-zinc-400">years on your phone</div></div>
+    </div>
+    <div id="grid" class="grid grid-cols-10 gap-1.5 mt-4" role="img" aria-label="100 dots showing how your waking hours split"></div>
+    <div class="grid grid-cols-2 gap-y-1.5 gap-x-3 mt-4 text-[12px] text-zinc-300">
+      <div><i class="dot d0 inline-block w-2.5 align-middle mr-1.5"></i>Work <b id="lw" class="num"></b></div>
+      <div><i class="dot d1 inline-block w-2.5 align-middle mr-1.5"></i>Commute <b id="lc" class="num"></b></div>
+      <div><i class="dot d2 inline-block w-2.5 align-middle mr-1.5"></i>Screen <b id="ls" class="num"></b></div>
+      <div><i class="dot d3 inline-block w-2.5 align-middle mr-1.5"></i>Free life <b id="lf" class="num"></b></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:rgba(249,115,22,.35)">
+    <div class="text-[13px] text-zinc-400">The verdict</div>
+    <p id="r1" class="text-[17px] font-bold leading-snug mt-1"></p>
+    <p id="r2" class="text-[15px] text-zinc-300 leading-snug mt-2"></p>
+    <button id="rc" class="w-full mt-4 h-14 px-3 rounded-2xl bg-[#f97316] text-[#09090b] font-extrabold text-[15px]">Generate My Shareable Receipt Card</button>
+    <button id="wa" class="w-full mt-2 h-12 px-3 rounded-2xl bg-[#10b981] text-[#09090b] font-bold text-[15px]">Challenge a Friend on WhatsApp</button>
+  </div>
+</section>
+
+<!-- TAB 2 -->
+<section id="p2" class="hidden space-y-3">
+  <div class="grid grid-cols-2 gap-3">
+    <div class="card"><div class="text-[12px] text-zinc-400">Wealth spent</div><div id="pc" class="num text-[24px] font-extrabold text-[#f97316] mt-1">0%</div></div>
+    <div class="card"><div class="text-[12px] text-zinc-400">Time to earn it</div><div id="yr" class="num text-[20px] font-extrabold text-[#10b981] mt-1 leading-tight">0 yrs</div></div>
+  </div>
+  <div id="yrN" class="text-[12px] text-zinc-400 px-1"></div>
+  <div id="items" class="grid grid-cols-2 gap-3"></div>
+  <button id="rst" class="w-full h-11 rounded-2xl border border-zinc-700 text-zinc-300 text-[14px]">Reset and start over</button>
+  <button id="sh2" class="w-full h-11 rounded-2xl bg-[#fafafa] text-[#09090b] font-bold text-[15px]">Share my spending spree</button>
+</section>
+
+<p class="text-[11px] text-zinc-500 leading-relaxed mt-6 px-1">An illustrative model loosely shaped by PLFS-style income distributions and city cost-of-living gaps. It is not official statistics. Prices are approximate. Nothing leaves your phone.</p>
+</main>
+
+<div id="mdl" class="hidden fixed inset-0 z-50 flex items-center justify-center overflow-y-auto" style="background:rgba(0,0,0,.88);padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))" role="dialog" aria-modal="true" aria-label="Your reality receipt">
+  <div class="w-full max-w-sm my-auto">
+    <img id="rImg" alt="Your Reality Receipt" class="block mx-auto rounded-2xl border border-white/10" style="max-height:62vh;max-width:100%;width:auto">
+    <div class="grid grid-cols-2 gap-2 mt-3">
+      <button id="rSh" class="h-12 rounded-2xl bg-[#10b981] text-[#09090b] font-bold text-[15px]">Share Image</button>
+      <a id="rDl" download="my-reality-receipt.png" class="h-12 rounded-2xl bg-[#fafafa] text-[#09090b] font-bold text-[15px] flex items-center justify-center">Download PNG</a>
+    </div>
+    <button id="rX" class="w-full h-11 mt-2 text-zinc-400 text-[14px]">Close</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),f=(x,d=2)=>x.toLocaleString('en-IN',{maximumFractionDigits:d}),inr=n=>f(Math.round(n),0);
+const short=n=>n>=1e12?f(n/1e12)+' L Cr':n>=1e7?f(n/1e7)+' Cr':n>=1e5?f(n/1e5)+' L':f(n);
+function tw(el,to,fmt,d=550){const from=el._v??0,t0=performance.now();cancelAnimationFrame(el._r);
+ const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el._v=from+(to-from)*e;el.textContent=fmt(el._v);if(k<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st)}
+function fill(e){e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}
+function toast(t){navigator.share?navigator.share({text:t,url:location.href}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(t+' '+location.href).then(()=>alert('Copied. Paste it anywhere.'))}
+
+/* ---------- TAB 1 ---------- */
+const A=[[5000,8],[8000,25],[12000,45],[15000,55],[20000,68],[30000,80],[50000,90],[75000,94.5],[1e5,96.5],[2e5,99],[5e5,99.8],[1e6,99.95],[3e6,99.99]];
+function pct(x){if(x<=A[0][0])return A[0][1]*x/A[0][0];for(let i=1;i<A.length;i++)if(x<=A[i][0]){const[a,p]=A[i-1],[b,q]=A[i];return p+(q-p)*Math.log(x/a)/Math.log(b/a)}return 99.99}
+const TIER=[{n:'a Tier-1 metro',m:.38,col:1},{n:'a Tier-2 city',m:.8,col:.78},{n:'a Tier-3 town',m:1.25,col:.65}];
+const S={inc:0,tier:0,c:1.5,s:5,age:27};
+const tp=v=>'Top '+(v<1?v.toFixed(2):v.toFixed(1))+'%';
+const grid=$('#grid');for(let i=0;i<100;i++){const d=document.createElement('div');d.className='dot d3';d.style.transitionDelay=i*5+'ms';grid.appendChild(d)}
+const dots=[...grid.children];
+
+function incFrom(v){const r=15000*Math.pow(1e6/15000,v/1000),st=r<5e4?500:r<2e5?5000:25000;return Math.min(1e6,Math.round(r/st)*st)}
+function calc(){
+ S.inc=incFrom(+$('#inc').value);S.c=+$('#c').value;S.s=+$('#s').value;S.age=+$('#a').value;
+ ['#inc','#c','#s','#a'].forEach(k=>fill($(k)));
+ const T=TIER[S.tier],yrs=Math.max(0,60-S.age);
+ $('#incL').textContent='₹'+inr(S.inc)+(S.inc>=1e6?'+':'');$('#cL').textContent=S.c+'h';$('#sL').textContent=S.s+'h';$('#aL').textContent=S.age;
+ const top=100-pct(S.inc),loc=100-pct(S.inc*T.m);S.top=top;S.loc=loc;
+ tw($('#top'),top,tp);
+ $('#topSub').innerHTML=`But <b class="text-[#10b981]">${tp(loc)}</b> in ${T.n}.`;
+ const paper=S.inc/(9*22),real=S.inc/((9+S.c)*22);
+ tw($('#hr'),real,v=>'₹'+inr(v));$('#hp').textContent='₹'+inr(paper);
+ $('#hd').textContent=f((1-real/paper)*100,0)+'%';
+ let w=9*22/30,c=S.c*22/30,s=S.s,t=w+c+s;if(t>16){const k=16/t;w*=k;c*=k;s*=k}
+ const fr=16-w-c-s,y=h=>yrs*h/16;S.yc=y(c);S.ys=y(s);
+ tw($('#yc'),S.yc,v=>v.toFixed(1));tw($('#ys'),S.ys,v=>v.toFixed(1));
+ $('#lw').textContent=y(w).toFixed(1)+' yrs';$('#lc').textContent=S.yc.toFixed(1)+' yrs';$('#ls').textContent=S.ys.toFixed(1)+' yrs';$('#lf').textContent=y(fr).toFixed(1)+' yrs';
+ const b=[w,w+c,w+c+s].map(x=>Math.round(x/16*100));
+ dots.forEach((d,i)=>d.className='dot d'+(i<b[0]?0:i<b[1]?1:i<b[2]?2:3));
+ const r1=top<1?"Top 1%. You're not middle class, you're a rounding error with a LinkedIn.":top<5?`You out-earn ${(100-top).toFixed(0)}% of India and still check your balance on the 20th.`:top<20?"Upper-middle on paper. Your EMIs have met more people than you have.":top<45?"Solidly average. One hospital bill away from a very loud family WhatsApp group.":"India's real median: surviving on chai, jugaad and a cousin's Netflix login.";
+ const r2=S.c>=3?`${S.yc.toFixed(1)} years in traffic. You're basically a part-time passenger with a full-time job.`:S.s>=7?`${S.ys.toFixed(1)} years on a 6-inch screen. Reels are quietly eating your best decade.`:S.c<1&&S.s<4?"Low commute, low scroll. Suspiciously healthy. Who are you?":`Only ${(real/paper*100).toFixed(0)}% of your hourly rate survives the commute. Remote work is a raise.`;
+ $('#r1').textContent=r1;$('#r2').textContent=r2;
+ chCmp();
+ if(typeof calc2==='function')calc2();
+}
+['inc','c','s','a'].forEach(k=>$('#'+k).addEventListener('input',calc));
+$('#tier').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tier=+b.dataset.v;[...$('#tier').children].forEach(x=>x.classList.toggle('on',x===b));calc()});
+/* ---------- Viral loop: challenge links, banner, receipt ---------- */
+const TN=['Metro','Tier2','Town'],TL=['Tier-1 Metro','Tier-2 City','Tier-3 Town'],CT={Metro:'a Tier-1 metro',Tier2:'a Tier-2 city',Town:'a Tier-3 town'};
+const tpn=v=>v<1?v.toFixed(2):v.toFixed(1),lost=()=>S.yc+S.ys;
+$('#wa').onclick=()=>{const u=`${location.href.split(/[?#]/)[0]}?p=${tpn(S.top)}&y=${lost().toFixed(1)}&c=${TN[S.tier]}`;
+ window.open('https://wa.me/?text='+encodeURIComponent(`I'm in the Top ${tpn(S.top)}% in India—see where you stand: ${u}\nI'm losing ${lost().toFixed(1)} years to traffic & screens. Think you can beat me?`),'_blank','noopener')};
+const Q0=new URLSearchParams(location.search),CH={p:parseFloat(Q0.get('p')),y:parseFloat(Q0.get('y')||Q0.get('w')),c:Q0.get('c')};
+if(CH.p>0&&CH.p<=100&&CH.y>=0&&CH.y<=60){CH.on=1;$('#chT').textContent=`Your friend ranked Top ${tpn(CH.p)}% (${CH.y.toFixed(1)} yrs lost to traffic & screens) — Can you beat them?`;$('#chal').classList.remove('hidden')}
+$('#chX').onclick=()=>{CH.on=0;$('#chal').classList.add('hidden')};
+function chCmp(){if(!CH.on)return;const ct=TN.includes(CH.c)?'They live in '+CT[CH.c]+'. ':'';$('#chS').textContent=`${ct}You: Top ${tpn(S.top)}% (${lost().toFixed(1)} yrs lost). ${S.top<CH.p?"You're ahead 🏆":'Not yet. Tweak the sliders.'}`}
+
+let rUrl='',RB=null;
+const wrap=(x,t,w)=>{const o=[];let l='';t.split(' ').forEach(z=>{const n=l?l+' '+z:z;if(x.measureText(n).width>w&&l){o.push(l);l=z}else l=n});o.push(l);return o};
+function receipt(){
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),M="ui-monospace,Menlo,'Courier New',monospace";
+ const L=90,R=990,T=60,B=1290,cx=540,a=L+50,b=R-50;
+ const tx=(t,px,y,sz,col,al='left')=>{x.font=`700 ${sz}px ${M}`;x.fillStyle=col;x.textAlign=al;x.fillText(t,px,y)};
+ const dash=y=>{x.strokeStyle='#3f3f46';x.lineWidth=3;x.setLineDash([14,10]);x.beginPath();x.moveTo(a,y);x.lineTo(b,y);x.stroke();x.setLineDash([])};
+ let sd=0;for(const ch of 'REALITY'+S.inc+S.age+S.c+S.s)sd=(sd*31+ch.charCodeAt(0))>>>0;
+ const no=String(sd%900000+100000),rnd=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
+ x.fillStyle='#09090b';x.fillRect(0,0,W,H);
+ x.fillStyle='#18181b';x.beginPath();for(let i=0;i<=45;i++)x.lineTo(L+i*20,T+(i%2)*16);for(let i=45;i>=0;i--)x.lineTo(L+i*20,B-(i%2)*16);x.closePath();x.fill();
+ tx('REALITYCHECK.IN // OFFICIAL AUDIT',cx,150,38,'#fafafa','center');
+ tx(new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()+'   NO. '+no,cx,198,26,'#a1a1aa','center');dash(232);
+ tx('YOU RANK IN THE',cx,285,28,'#a1a1aa','center');
+ tx('TOP '+tpn(S.top)+'%',cx,402,140,'#f97316','center');
+ tx('OF INDIA',cx,452,28,'#a1a1aa','center');dash(490);
+ [['CITY TIER',TL[S.tier],'#fafafa'],['CITY RANK','Top '+tpn(S.loc)+'%','#fafafa'],['TRUE HOURLY WAGE','₹'+inr(S.inc/((9+S.c)*22))+'/hr','#10b981'],['LOST TO TRAFFIC',S.yc.toFixed(1)+' yrs','#facc15'],['LOST TO SCREENS',S.ys.toFixed(1)+' yrs','#a78bfa']]
+  .forEach((r,i)=>{const y=545+i*62;tx(r[0],a,y,28,'#a1a1aa');tx(r[1],b,y,32,r[2],'right')});
+ dash(850);tx('TOTAL LIFE LOST',a,908,30,'#fafafa');tx(lost().toFixed(1)+' YRS',b,908,44,'#f97316','right');
+ x.font=`700 28px ${M}`;const ln=wrap(x,$('#r1').textContent,730),bh=ln.length*38+44;
+ x.strokeStyle='#f97316';x.lineWidth=3;x.fillStyle='#09090b';x.beginPath();x.moveTo(a+16,940);x.arcTo(b,940,b,940+bh,16);x.arcTo(b,940+bh,a,940+bh,16);x.arcTo(a,940+bh,a,940,16);x.arcTo(a,940,b,940,16);x.closePath();x.fill();x.stroke();
+ ln.forEach((l,i)=>tx(l,a+30,940+46+i*38,28,'#fafafa'));
+ const by=1130;x.fillStyle='#fafafa';for(let bx=a;bx<b;){const bw=3+Math.floor(rnd()*3)*3;if(bx+bw>b)break;x.fillRect(bx,by,bw,90);bx+=bw+3+Math.floor(rnd()*3)*3}
+ tx('REALITYCHECK.IN',cx,1262,34,'#fafafa','center');
+ tx('Where do you actually stand? Try it free.',cx,1330,26,'#a1a1aa','center');
+ cv.toBlob(bl=>{if(!bl)return;URL.revokeObjectURL(rUrl);RB=bl;rUrl=URL.createObjectURL(bl);$('#rImg').src=rUrl;$('#rDl').href=rUrl;$('#mdl').classList.remove('hidden');document.documentElement.style.overflow='hidden'},'image/png');
+}
+const mc=()=>{$('#mdl').classList.add('hidden');document.documentElement.style.overflow=''};
+$('#rc').onclick=receipt;$('#rX').onclick=mc;
+$('#mdl').addEventListener('click',e=>{if(e.target.id==='mdl')mc()});addEventListener('keydown',e=>{if(e.key==='Escape')mc()});
+$('#rSh').onclick=async()=>{if(!RB)return;const f=new File([RB],'my-reality-receipt.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'My Reality Receipt',text:`I'm in the Top ${tpn(S.top)}% in India. Where do you stand? RealityCheck.in`})}catch(e){}}
+ else $('#rDl').click()};
+
+/* ---------- TAB 2 ---------- */
+const BAL=9e12;
+const I=[['☕','Cutting chai',15],['🍛','Biryani delivery',350],['📱','iPhone 17 Pro Max',145000],['🏍️','Royal Enfield',2e5],['🛻','Mahindra Thar Roxx',2.2e6],['🏠','3BHK in South Delhi',8e7],['🏎️','Rolls-Royce Phantom',9.5e7],['🚀','ISRO Chandrayaan mission',6.15e9],['✈️','Private Boeing 747',3.2e10],['🏏','IPL franchise team',7.5e10],['🏰','Antilia-style tower',1.5e11],['🚄','Bullet train corridor',1.08e12]];
+const Q=I.map(()=>0);let spent=0;
+const box=$('#items');
+I.forEach((it,i)=>{const d=document.createElement('div');d.className='card flex flex-col gap-2';d.style.padding='12px';
+ d.innerHTML=`<div class="text-[26px] leading-none">${it[0]}</div><div class="text-[13px] font-semibold leading-tight min-h-[32px]">${it[1]}</div><div class="num text-[13px] text-[#f97316] font-bold">₹${short(it[2])}</div>
+ <div class="flex items-center justify-between"><button class="qb" data-a="-" data-i="${i}" aria-label="Remove one">−</button><span id="q${i}" class="num font-bold text-[15px]">0</span><button class="qb" data-a="+" data-i="${i}" aria-label="Add one">+</button></div>
+ <button class="buy text-[13px]" data-a="max" data-i="${i}">Buy max</button>`;box.appendChild(d)});
+function calc2(){
+ spent=Q.reduce((t,q,i)=>t+q*I[i][2],0);const left=BAL-spent;
+ tw($('#balN'),left,v=>'₹'+inr(v),450);$('#balBar').style.width=Math.max(spent?1:0,spent/BAL*100)+'%';
+ tw($('#pc'),spent/BAL*100,v=>(v<1?v.toFixed(4):v.toFixed(2))+'%');
+ const y=spent/(S.inc*12),fy=v=>v<=0?'0 yrs':v<1?(v*12).toFixed(1)+' months':v<1e5?f(v,1)+' yrs':v<1e7?f(v/1e5)+' lakh yrs':f(v/1e7)+' crore yrs';
+ tw($('#yr'),y,fy);
+ $('#yrN').textContent=y>3e5?`At ₹${inr(S.inc)}/month. That's ${f(y/3e5,0)}× longer than humans have existed.`:y>=40?`At ₹${inr(S.inc)}/month. That's ${f(y/40,0)} full careers of work.`:`At ₹${inr(S.inc)}/month from the India reality check.`;
+ I.forEach((it,i)=>{$('#q'+i).textContent=Q[i];const bs=box.children[i].querySelectorAll('button');bs[0].disabled=!Q[i];bs[1].disabled=left<it[2];bs[2].disabled=left<it[2]});
+}
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,left=BAL-spent;
+ if(b.dataset.a==='+')Q[i]++;else if(b.dataset.a==='-')Q[i]--;else Q[i]+=Math.floor(left/I[i][2]);
+ if(navigator.vibrate)navigator.vibrate(8);calc2()});
+$('#rst').onclick=()=>{Q.fill(0);calc2()};
+$('#sh2').onclick=()=>{const top=I.map((it,i)=>[it,Q[i]]).filter(x=>x[1]).sort((a,b)=>b[0][2]*b[1]-a[0][2]*a[1])[0];toast(top?`I spent ₹9 lakh crore on ${f(top[1],0)}× ${top[0][1]} and more. It'd take me ${$('#yr').textContent} to earn it. RealityCheck.in`:'I have ₹9 lakh crore to spend. Try it on RealityCheck.in')};
+
+/* ---------- Tabs ---------- */
+function tab(n){S.tab2=n===2;$('#p1').classList.toggle('hidden',S.tab2);$('#p2').classList.toggle('hidden',!S.tab2);$('#bal').classList.toggle('hidden',!S.tab2);
+ $('#t1').className='pill py-2.5 text-[14px] '+(S.tab2?'text-zinc-300':'on');$('#t2').className='pill py-2.5 text-[14px] '+(S.tab2?'on':'text-zinc-300');
+ window.scrollTo(0,0);calc();if(S.tab2)calc2()}
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+calc();calc2();
+</script>
+</body>
+</html>
